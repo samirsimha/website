@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>samir</title>
+<meta name="description" content="samir simha — software engineer working on backend systems, infrastructure, and observability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf7f0;
+    --ink: #22201b;
+    --muted: #767065;
+    --hairline: #e8e2d4;
+    --link: #2743a6;
+    --link-hover: #16266b;
+  }
+
+  [data-theme="dark"] {
+    --paper: #1a1915;
+    --ink: #e9e5da;
+    --muted: #9a9486;
+    --hairline: #33312a;
+    --link: #9db0f0;
+    --link-hover: #c3cff7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 17.5px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 6rem;
+  }
+
+  /* ---------- header ---------- */
+
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  nav a { color: var(--muted); }
+  nav a:hover, nav a:focus-visible { color: var(--link-hover); }
+
+  .theme-toggle {
+    font-family: inherit;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { margin-top: 3rem; }
+
+  h2 {
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.005em;
+    margin-bottom: 0.9rem;
+  }
+
+  .prose p + p { margin-top: 1.1rem; }
+
+  /* ---------- entries ---------- */
+
+  ul { list-style: none; }
+
+  .entry {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .entry:first-child { border-top: 1px solid var(--hairline); }
+
+  .entry-main { min-width: 0; }
+
+  .entry-title {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .entry-note {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.1rem;
+  }
+
+  .entry-meta {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ---------- links ---------- */
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 160ms ease, color 150ms ease;
+  }
+
+  a:hover, a:focus-visible {
+    color: var(--link-hover);
+    background-size: 100% 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  h1 a { color: inherit; }
+
+  code {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- load-in ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page > * {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: rise 0.55s ease forwards;
+    }
+    .page > *:nth-child(1) { animation-delay: 0.05s; }
+    .page > *:nth-child(2) { animation-delay: 0.12s; }
+    .page > *:nth-child(3) { animation-delay: 0.19s; }
+    .page > *:nth-child(4) { animation-delay: 0.26s; }
+    .page > *:nth-child(5) { animation-delay: 0.33s; }
+    .page > *:nth-child(6) { animation-delay: 0.40s; }
+    .page > *:nth-child(7) { animation-delay: 0.47s; }
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+  }
+
+  @media (max-width: 480px) {
+    html { font-size: 16px; }
+    .page { padding-top: 3rem; }
+    .entry { flex-direction: column; gap: 0.15rem; }
+    nav { flex-basis: 100%; order: 3; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1><a href="#">samir simha</a></h1>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#projects">projects</a>
+      <a href="#elsewhere">elsewhere</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode">dark</button>
+  </header>
+
+  <section id="about" class="prose">
+    <h2>about me</h2>
+
+    <p>hi! i'm a software engineer drawn to the parts of the stack nobody sees until they break &mdash; backend services, cloud infrastructure, and the dashboards that tell you whether everything is fine or quietly on fire. i just finished my cs and math degrees at uw&ndash;madison.</p>
+
+    <p>most recently i was at zebra technologies, building distributed services with spring boot on gcp and kubernetes and wiring up their observability with micrometer, prometheus, and grafana. my favorite bug there was a metrics-consistency issue where replicas disagreed and the dashboards quietly lied about it &mdash; tracked it down and fixed it with one well-placed promql <code>max()</code>. my resume has the formal version of all this.</p>
+
+    <p>outside of that, i built charm, a research platform for an infectious-disease lab at the uw school of medicine, and shipped a webgl live-video compositing feature for holos's apple vision pro spatial-capture platform as my senior capstone.</p>
+  </section>
+
+  <section id="work">
+    <h2>work</h2>
+    <ul>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title">zebra technologies</div>
+          <div class="entry-note">software engineering intern &mdash; distributed services, metrics &amp; monitoring on gcp/kubernetes</div>
+        </div>
+        <span class="entry-meta">may&ndash;aug 2025</span>
+      </li>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title">holos inc.</div>
+          <div class="entry-note">cs 620 capstone &mdash; webgl live-video compositing for a vision pro spatial-capture platform</div>
+        </div>
+        <span class="entry-meta">jan&ndash;may 2026</span>
+      </li>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title">safdar lab, uw school of medicine &amp; public health</div>
+          <div class="entry-note">research assistant &mdash; hipaa-compliant sample inventory and research tooling</div>
+        </div>
+        <span class="entry-meta">jun&ndash;aug 2024</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>projects</h2>
+    <ul>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title"><a href="https://charm.medicine.wisc.edu" target="_blank" rel="noopener">charm</a></div>
+          <div class="entry-note">research platform for infectious-disease studies at uw&ndash;madison</div>
+        </div>
+        <span class="entry-meta">live</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="elsewhere">
+    <h2>elsewhere</h2>
+    <ul>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title"><a href="https://github.com/samirsimha" target="_blank" rel="noopener">github</a></div>
+        </div>
+        <span class="entry-meta">@samirsimha</span>
+      </li>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title"><a href="https://www.linkedin.com/in/samirsimha" target="_blank" rel="noopener">linkedin</a></div>
+        </div>
+        <span class="entry-meta">@samirsimha</span>
+      </li>
+      <li class="entry">
+        <div class="entry-main">
+          <div class="entry-title"><a href="mailto:heysamir@icloud.com">email</a></div>
+        </div>
+        <span class="entry-meta">heysamir@icloud.com</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 samir simha</span>
+    <span>madison, wi &middot; bay area, ca</span>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+
+    var dark = window.matchMedia &&
+               window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function apply() {
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      btn.textContent = dark ? "light" : "dark";
+      btn.setAttribute("aria-label", dark ? "switch to light mode" : "switch to dark mode");
+    }
+
+    btn.addEventListener("click", function () {
+      dark = !dark;
+      apply();
+    });
+
+    apply();
+  })();
+</script>
+</body>
+</html>
